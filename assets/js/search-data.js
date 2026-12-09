@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-repositories",
           title: "Repositories",
-          description: "",
+          description: "Open-source projects, research tools, and GitHub achievements.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/repositories/";

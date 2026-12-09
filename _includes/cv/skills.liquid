@@ -11,7 +11,9 @@
         {% endif %}
         <span class="cv-skill-group-name">
           {{- entry.name -}}
-          {%- if entry.level %} <small>({{ entry.level }})</small>{% endif -%}
+          {%- if entry.level %}
+            <small>({{ entry.level }})</small>
+          {%- endif -%}
         </span>
       </div>
       {% if entry.keywords %}

@@ -1857,7 +1857,7 @@ Toward the end of my internship, Abhishek wrote a recommendation letter for me. 
 
 — Abhishek Kumar, CTO at Kalppo
 
-[Read the full recommendation letter](https://drive.google.com/file/d/1HVAbZkn75hlsDeQqB02dpP5VvlBnSIjJ/view?usp=sharing)
+_(Full recommendation letter available upon request.)_
 
 I am truly grateful to Abhishek for being such a supportive mentor and for constantly pushing me to improve both technically and professionally.
 

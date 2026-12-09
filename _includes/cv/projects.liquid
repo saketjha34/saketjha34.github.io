@@ -4,7 +4,12 @@
 
 <ul class="card-text font-weight-light list-group list-group-flush cv-projects-list">
   {% for entry in entries %}
-    <li class="list-group-item cv-project-item" {% if entry.url contains 'github.com/' %}data-cv-github-url="{{ entry.url }}"{% endif %}>
+    <li
+      class="list-group-item cv-project-item"
+      {% if entry.url contains 'github.com/' %}
+        data-cv-github-url="{{ entry.url }}"
+      {% endif %}
+    >
       <div class="cv-project-header">
         {% if entry.url %}
           <h6 class="title font-weight-bold mb-0">

@@ -2,31 +2,33 @@
   Unified skills entry renderer for both formats
 {% endcomment %}
 
-<div class="card-text font-weight-light">
+<div class="cv-skills-grid card-text font-weight-light">
   {% for entry in entries %}
-    <div class="skill-item">
-      {% if entry.icon %}
-        <i class="{{ entry.icon }}"></i>
-      {% endif %}
-      <strong>
-        {{- entry.name -}}
-        {%- if entry.level %} ({{ entry.level }}){% endif %}:</strong
-      >
+    <div class="cv-skill-group">
+      <div class="cv-skill-group-header">
+        {% if entry.icon %}
+          <i class="{{ entry.icon }} cv-skill-icon"></i>
+        {% endif %}
+        <span class="cv-skill-group-name">
+          {{- entry.name -}}
+          {%- if entry.level %} <small>({{ entry.level }})</small>{% endif -%}
+        </span>
+      </div>
       {% if entry.keywords %}
-        {% for keyword in entry.keywords %}
-          {% if forloop.last %}
-            {{ keyword }}
+        <div class="cv-skill-pills">
+          {% if entry.keywords contains ',' %}
+            {% assign kw_list = entry.keywords | split: ',' %}
           {% else %}
-            {{ keyword }},
+            {% assign kw_list = entry.keywords %}
           {% endif %}
-        {% endfor %}
+          {% for keyword in kw_list %}
+            {% assign kw_clean = keyword | strip %}
+            {% if kw_clean != '' %}
+              <span class="cv-skill-pill">{{ kw_clean }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
       {% endif %}
     </div>
   {% endfor %}
 </div>
-
-<style>
-  .skill-item {
-    padding: 0.5rem 0;
-  }
-</style>

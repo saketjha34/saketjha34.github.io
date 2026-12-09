@@ -3,43 +3,48 @@ layout: default
 ---
 {% comment %}
   Unified CV layout that handles both RenderCV (YAML) and JSONResume (JSON) formats
-  - If page.cv_format is set, it determines which format to render:
-    - 'rendercv': Load and render only RenderCV data (site.data.cv.cv)
-    - 'jsonresume': Load and render only JSONResume data (site.data.resume)
-  - If page.cv_format is not set, the legacy behavior applies:
-    - RenderCV data is in site.data.cv.cv
-    - JSONResume data is in site.data.resume
-    - RenderCV is prioritized if both exist
-  Both formats use the same unified rendering includes for consistent output
 {% endcomment %}
 
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {{ page.title }}
-      {% if page.cv_pdf %}
-        <a
-          {% if page.cv_pdf contains '://' %}
-            href="{{ page.cv_pdf }}"
-          {% else %}
-            href="{{ page.cv_pdf | relative_url }}"
-          {% endif %}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="float-right"
-        >
-          <i class="fa-solid fa-file-pdf"></i>
-        </a>
-      {% endif %}
-    </h1>
-    {% if page.description %}
-      <p class="post-description">{{ page.description }}</p>
-    {% endif %}
+<div class="post cv-page">
+  <header class="post-header cv-page-header">
+    <div class="cv-header-top">
+      <div>
+        <h1 class="post-title mb-1">{{ page.title }}</h1>
+        {% if page.description %}
+          <p class="post-description mb-0">{{ page.description }}</p>
+        {% endif %}
+      </div>
+
+      <div class="cv-toolbar no-print">
+        {% if page.cv_pdf %}
+          <a
+            {% if page.cv_pdf contains '://' %}
+              href="{{ page.cv_pdf }}"
+            {% else %}
+              href="{{ page.cv_pdf | relative_url }}?v={{ site.time | date: '%s' }}"
+            {% endif %}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cv-tool-btn cv-tool-btn-primary"
+          >
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Download PDF</span>
+          </a>
+        {% endif %}
+        <button type="button" class="cv-tool-btn" data-cv-print>
+          <i class="fa-solid fa-print"></i>
+          <span>Print</span>
+        </button>
+        <button type="button" class="cv-tool-btn" data-cv-toggle-all aria-expanded="true">
+          <i class="fa-solid fa-compress"></i>
+          <span>Collapse All</span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <article>
     <div class="cv">
-      {% comment %} Determine which CV format to render {% endcomment %}
       {% assign render_rendercv = false %}
       {% assign render_jsonresume = false %}
 
@@ -48,7 +53,6 @@ layout: default
       {% elsif page.cv_format == 'jsonresume' %}
         {% assign render_jsonresume = true %}
       {% else %}
-        {% comment %} Legacy behavior: RenderCV takes priority if both exist {% endcomment %}
         {% if site.data.cv and site.data.cv.cv %}
           {% assign render_rendercv = true %}
         {% elsif site.data.resume %}
@@ -57,104 +61,200 @@ layout: default
       {% endif %}
 
       {% if render_rendercv and site.data.cv and site.data.cv.cv %}
-        {% comment %} RenderCV format {% endcomment %}
         {% assign cv = site.data.cv.cv %}
 
-        <!-- Header/Contact Information -->
-        {% if cv.name or cv.label or cv.location or cv.email or cv.phone or cv.website %}
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Contact Information</h3>
-            <table class="table table-cv table-sm table-borderless">
+        <!-- Hero Profile Card -->
+        <div class="card mt-3 p-4 cv-hero-card">
+          <div class="cv-hero-main">
+            {% if cv.image %}
+              <div class="cv-hero-avatar-wrap">
+                <img
+                  src="{{ cv.image | relative_url }}"
+                  alt="{{ cv.name | default: 'Profile photo' }}"
+                  class="cv-hero-avatar"
+                >
+              </div>
+            {% endif %}
+
+            <div class="cv-hero-info">
               {% if cv.name %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Name</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.name }}</td>
-                </tr>
+                <h2 class="cv-hero-name">{{ cv.name }}</h2>
               {% endif %}
               {% if cv.label %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Professional Title</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.label }}</td>
-                </tr>
+                <div class="cv-hero-label">
+                  <span>{{ cv.label }}</span>
+                  {% if cv.location %}
+                    <span class="cv-hero-sep">·</span>
+                    <span><i class="fa-solid fa-location-dot"></i> {{ cv.location }}</span>
+                  {% endif %}
+                </div>
               {% endif %}
-              {% if cv.email %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Email</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.email }}</td>
-                </tr>
+
+              <div class="cv-hero-contacts">
+                {% if cv.email %}
+                  <div class="cv-contact-chip">
+                    <a href="mailto:{{ cv.email }}">
+                      <i class="fa-regular fa-envelope"></i>
+                      <span>{{ cv.email }}</span>
+                    </a>
+                    <button
+                      type="button"
+                      class="cv-copy-btn no-print"
+                      data-copy-email="{{ cv.email }}"
+                      title="Copy email address"
+                      aria-label="Copy email address"
+                    >
+                      <i class="fa-regular fa-copy"></i>
+                    </button>
+                  </div>
+                {% endif %}
+
+                {% if cv.phone %}
+                  <a href="tel:{{ cv.phone | remove: ' ' }}" class="cv-contact-chip">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>{{ cv.phone }}</span>
+                  </a>
+                {% endif %}
+
+                {% if cv.website %}
+                  <a href="{{ cv.website }}" target="_blank" rel="noopener noreferrer" class="cv-contact-chip">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>{{ cv.website }}</span>
+                  </a>
+                {% endif %}
+              </div>
+
+              {% if cv.social_networks %}
+                <div class="cv-social-pills">
+                  {% for social in cv.social_networks %}
+                    {% assign net_lower = social.network | downcase %}
+                    {% if net_lower == 'github' %}
+                      <a
+                        href="https://github.com/{{ social.username }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cv-social-pill"
+                        data-cv-github-user="{{ social.username }}"
+                      >
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub (@{{ social.username }})</span>
+                      </a>
+                    {% elsif net_lower == 'linkedin' %}
+                      <a
+                        href="https://www.linkedin.com/in/{{ social.username }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cv-social-pill"
+                      >
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                      </a>
+                    {% elsif net_lower == 'x' or net_lower == 'twitter' %}
+                      <a
+                        href="https://x.com/{{ social.username }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cv-social-pill"
+                      >
+                        <i class="fa-brands fa-x-twitter"></i>
+                        <span>@{{ social.username }}</span>
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
               {% endif %}
-              {% if cv.phone %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Phone</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.phone }}</td>
-                </tr>
-              {% endif %}
-              {% if cv.address %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Location</b></td>
-                  <td class="p-1 pl-2 font-weight-light">
-                    {% if cv.address.street %}{{ cv.address.street }}, {% endif %}
-                    {% if cv.address.city %}{{ cv.address.city }}, {% endif %}
-                    {% if cv.address.region %}{{ cv.address.region }} {% endif %}
-                    {% if cv.address.postalCode %}{{ cv.address.postalCode }}{% endif %}
-                  </td>
-                </tr>
-              {% endif %}
-              {% if cv.website %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Website</b></td>
-                  <td class="p-1 pl-2 font-weight-light">
-                    <a href="{{ cv.website }}" target="_blank">{{ cv.website }}</a>
-                  </td>
-                </tr>
-              {% endif %}
-            </table>
+            </div>
           </div>
-        {% endif %}
+        </div>
 
         <!-- Summary -->
         {% if cv.summary %}
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Professional Summary</h3>
-            <p>{{ cv.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+          <a class="anchor" id="summary"></a>
+          <div class="card mt-3 p-3 cv-section-card" data-cv-section>
+            <div class="cv-section-header">
+              <h3 class="card-title font-weight-medium mb-0">
+                <i class="fa-regular fa-user cv-section-icon"></i>
+                Professional Summary
+              </h3>
+              <button type="button" class="cv-section-toggle no-print" aria-expanded="true" aria-label="Toggle section">
+                <i class="fa-solid fa-chevron-up"></i>
+              </button>
+            </div>
+            <div class="cv-section-body">
+              <p class="mb-0 mt-2">{{ cv.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+            </div>
           </div>
         {% endif %}
 
         <!-- RenderCV Sections - Merge Experience and Volunteer -->
-        {% comment %} First, combine Experience and Volunteer entries {% endcomment %}
         {% assign empty_array = '' | split: ',' %}
         {% assign exp = cv.sections.Experience | default: empty_array %}
         {% assign vol = cv.sections.Volunteer | default: empty_array %}
         {% assign combined_experience = exp | concat: vol %}
         {% if combined_experience.size > 0 %}
           <a class="anchor" id="experience"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Experience</h3>
-            <div>
+          <div class="card mt-3 p-3 cv-section-card" data-cv-section>
+            <div class="cv-section-header">
+              <h3 class="card-title font-weight-medium mb-0">
+                <i class="fa-solid fa-briefcase cv-section-icon"></i>
+                Experience
+              </h3>
+              <button type="button" class="cv-section-toggle no-print" aria-expanded="true" aria-label="Toggle section">
+                <i class="fa-solid fa-chevron-up"></i>
+              </button>
+            </div>
+            <div class="cv-section-body mt-2">
               {% assign entries = combined_experience %}
               {% include cv/experience.liquid %}
             </div>
           </div>
         {% endif %}
 
-        {% comment %} Now render all other sections except Experience and Volunteer {% endcomment %}
         {% for section_pair in cv.sections %}
           {% assign section_title = section_pair[0] %}
           {% assign section_entries = section_pair[1] %}
 
-          {% comment %} Skip Experience and Volunteer as we've already processed them combined {% endcomment %}
           {% if section_title == 'Experience' or section_title == 'Volunteer' %}
             {% continue %}
           {% endif %}
 
+          {% assign sec_icon = 'fa-solid fa-layer-group' %}
+          {% if section_title == 'Education' %}
+            {% assign sec_icon = 'fa-solid fa-graduation-cap' %}
+          {% elsif section_title == 'Awards' or section_title == 'Honors and Awards' or section_title == 'Achievements' %}
+            {% assign sec_icon = 'fa-solid fa-trophy' %}
+          {% elsif section_title == 'Publications' %}
+            {% assign sec_icon = 'fa-solid fa-book' %}
+          {% elsif section_title == 'Skills' %}
+            {% assign sec_icon = 'fa-solid fa-screwdriver-wrench' %}
+          {% elsif section_title == 'Languages' %}
+            {% assign sec_icon = 'fa-solid fa-language' %}
+          {% elsif section_title == 'Interests' or section_title == 'Academic Interests' %}
+            {% assign sec_icon = 'fa-solid fa-heart' %}
+          {% elsif section_title == 'Certificates' %}
+            {% assign sec_icon = 'fa-solid fa-certificate' %}
+          {% elsif section_title == 'Projects' or section_title == 'Open Source Projects' %}
+            {% assign sec_icon = 'fa-solid fa-diagram-project' %}
+          {% elsif section_title == 'Extracurricular Activities' %}
+            {% assign sec_icon = 'fa-solid fa-users' %}
+          {% endif %}
+
           <a class="anchor" id="{{ section_title | slugify }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ section_title }}</h3>
-            <div>
+          <div class="card mt-3 p-3 cv-section-card" data-cv-section>
+            <div class="cv-section-header">
+              <h3 class="card-title font-weight-medium mb-0">
+                <i class="{{ sec_icon }} cv-section-icon"></i>
+                {{ section_title }}
+              </h3>
+              <button type="button" class="cv-section-toggle no-print" aria-expanded="true" aria-label="Toggle section">
+                <i class="fa-solid fa-chevron-up"></i>
+              </button>
+            </div>
+            <div class="cv-section-body mt-2">
               {% if section_title == 'Education' %}
                 {% assign entries = section_entries %}
                 {% include cv/education.liquid %}
-              {% elsif section_title == 'Awards' or section_title == 'Honors and Awards' %}
+              {% elsif section_title == 'Awards' or section_title == 'Honors and Awards' or section_title == 'Achievements' %}
                 {% assign entries = section_entries %}
                 {% include cv/awards.liquid %}
               {% elsif section_title == 'Publications' %}
@@ -179,18 +279,17 @@ layout: default
                 {% assign entries = section_entries %}
                 {% include cv/references.liquid %}
               {% else %}
-                <!-- Generic section -->
-                {% for entry in section_entries %}
-                  {% if entry.bullet %}
-                    <ul class="card-text font-weight-light list-group list-group-flush">
+                <ul class="card-text font-weight-light list-group list-group-flush">
+                  {% for entry in section_entries %}
+                    {% if entry.bullet %}
                       <li class="list-group-item">{{ entry.bullet | markdownify | remove: '<p>' | remove: '</p>' }}</li>
-                    </ul>
-                  {% elsif entry.label %}
-                    <div class="card-text font-weight-light">
-                      <strong>{{ entry.label }}:</strong> {{ entry.details }}
-                    </div>
-                  {% endif %}
-                {% endfor %}
+                    {% elsif entry.label %}
+                      <li class="list-group-item">
+                        <strong>{{ entry.label }}:</strong> {{ entry.details }}
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
               {% endif %}
             </div>
           </div>
@@ -198,8 +297,6 @@ layout: default
 
       {% elsif render_jsonresume and site.data.resume %}
         {% comment %} JSONResume format {% endcomment %}
-
-        <!-- Contact Information -->
         {% if site.data.resume.basics %}
           <div class="card mt-3 p-3">
             <h3 class="card-title font-weight-medium">Contact Information</h3>
@@ -252,7 +349,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Summary -->
         {% if site.data.resume.basics.summary %}
           <div class="card mt-3 p-3">
             <h3 class="card-title font-weight-medium">Professional Summary</h3>
@@ -260,7 +356,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- JSONResume Sections - Merge work and volunteer into Experience -->
         {% assign empty_array = '' | split: ',' %}
         {% assign work = site.data.resume.work | default: empty_array %}
         {% assign vol = site.data.resume.volunteer | default: empty_array %}
@@ -276,7 +371,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Education -->
         {% if site.data.resume.education.size > 0 %}
           <a class="anchor" id="education"></a>
           <div class="card mt-3 p-3">
@@ -288,7 +382,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Awards -->
         {% if site.data.resume.awards.size > 0 %}
           <a class="anchor" id="awards"></a>
           <div class="card mt-3 p-3">
@@ -300,7 +393,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Publications -->
         {% if site.data.resume.publications.size > 0 %}
           <a class="anchor" id="publications"></a>
           <div class="card mt-3 p-3">
@@ -312,7 +404,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Skills -->
         {% if site.data.resume.skills.size > 0 %}
           <a class="anchor" id="skills"></a>
           <div class="card mt-3 p-3">
@@ -324,7 +415,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Languages -->
         {% if site.data.resume.languages.size > 0 %}
           <a class="anchor" id="languages"></a>
           <div class="card mt-3 p-3">
@@ -336,7 +426,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Interests -->
         {% if site.data.resume.interests.size > 0 %}
           <a class="anchor" id="interests"></a>
           <div class="card mt-3 p-3">
@@ -348,7 +437,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Certificates -->
         {% if site.data.resume.certificates.size > 0 %}
           <a class="anchor" id="certificates"></a>
           <div class="card mt-3 p-3">
@@ -360,7 +448,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- Projects -->
         {% if site.data.resume.projects.size > 0 %}
           <a class="anchor" id="projects"></a>
           <div class="card mt-3 p-3">
@@ -372,7 +459,6 @@ layout: default
           </div>
         {% endif %}
 
-        <!-- References -->
         {% if site.data.resume.references.size > 0 %}
           <a class="anchor" id="references"></a>
           <div class="card mt-3 p-3">
@@ -383,10 +469,11 @@ layout: default
             </div>
           </div>
         {% endif %}
-
       {% else %}
         <p>No CV data found. Please configure either RenderCV (cv.yml) or JSONResume (resume.json) data.</p>
       {% endif %}
     </div>
   </article>
 </div>
+
+<script defer src="{{ '/assets/js/cv_interactive.js' | relative_url }}"></script>

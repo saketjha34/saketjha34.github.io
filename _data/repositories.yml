@@ -1,13 +1,14 @@
 github_users:
   - saketjha34
 
-repo_description_lines_max: 2
+repo_description_lines_max: 3
 
 github_repos:
+  - saketjha34/ResearchTube
   - saketjha34/PARAGON
-  - saketjha34/ATLAS
+  - saketjha34/KaggleX-Skill-Assessment-ML-Competition-top-1-Solution
   - saketjha34/FilmFusion
   - saketjha34/FileForge
-  - saketjha34/KaggleX-Skill-Assessment-ML-Competition-top-1-Solution
+  - saketjha34/ATLAS
   - saketjha34/ARC
   - saketjha34/Weather-Analytics-API

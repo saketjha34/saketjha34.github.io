@@ -1,47 +1,52 @@
-{% assign repo_url = include.repository | split: '/' %}
-{% if site.data.repositories.github_users contains repo_url.first %}
+{% assign repo_parts = include.repository | split: '/' %}
+{% assign repo_owner = repo_parts[0] %}
+{% assign repo_name = repo_parts[1] %}
+{% if site.data.repositories.github_users contains repo_owner %}
   {% assign show_owner = false %}
 {% else %}
   {% assign show_owner = true %}
 {% endif %}
 
-{% assign lang = site.lang | split: '-' | first %}
+<a
+  class="gh-repo-card"
+  href="https://github.com/{{ include.repository }}"
+  target="_blank"
+  rel="noopener noreferrer"
+  data-gh-repo="{{ include.repository }}"
+>
+  <div class="gh-repo-header">
+    <div class="gh-repo-title-wrap">
+      <svg class="gh-repo-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path>
+      </svg>
+      <span class="gh-repo-name">
+        {% if show_owner %}{{ repo_owner }}/{% endif %}{{ repo_name }}
+      </span>
+    </div>
+    <span class="gh-repo-visibility">Public</span>
+  </div>
 
-{% case lang %}
-  {% when 'pt' %}
-    {% assign lang = site.lang %}
+  <p class="gh-repo-desc" data-repo-field="description">
+    View repository on GitHub
+  </p>
 
-  {% when 'zh' %}
-    {% assign lang_last = site.lang | split: '-' | last %}
-    {% case lang_last %}
-      {% when 'cn', 'sg', 'my', 'hans' %}
-        {% assign lang = 'cn' %}
-      {% when 'tw', 'hk', 'mo', 'hant' %}
-        {% assign lang = 'zh-tw' %}
-    {% endcase %}
+  <div class="gh-repo-topics" data-repo-field="topics"></div>
 
-    {% comment %} Add a new language using when... if needed {% endcomment %}
-    {% comment %} If you still encounter language-display issues, check the available locale codes in github-readme-stats (different from ISO-639 standard used in your website) {% endcomment %}
-    {% comment %} https://github.com/anuraghazra/github-readme-stats?tab=readme-ov-file#available-locales {% endcomment %}
-{% endcase %}
-
-{% if site.data.repositories.repo_description_lines_max %}
-  {% assign max_lines = site.data.repositories.repo_description_lines_max %}
-{% else %}
-  {% assign max_lines = 2 %}
-{% endif %}
-
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.repository }}">
-    <img
-      class="only-light w-100"
-      alt="{{ include.repository }}"
-      src="{{ site.external_services.github_readme_stats_url }}/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_light }}&locale={{ lang }}&show_owner={{ show_owner }}&description_lines_count={{ max_lines }}"
-    >
-    <img
-      class="only-dark w-100"
-      alt="{{ include.repository }}"
-      src="{{ site.external_services.github_readme_stats_url }}/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_dark }}&locale={{ lang }}&show_owner={{ show_owner }}&description_lines_count={{ max_lines }}"
-    >
-  </a>
-</div>
+  <div class="gh-repo-footer">
+    <div class="gh-repo-meta-left">
+      <span class="gh-repo-lang" data-repo-field="language-wrap" style="display: none;">
+        <span class="gh-lang-dot" data-repo-field="language-color"></span>
+        <span data-repo-field="language"></span>
+      </span>
+      <span class="gh-repo-stat" title="Stars">
+        <i class="fa-regular fa-star"></i>
+        <span data-repo-field="stars">0</span>
+      </span>
+      <span class="gh-repo-stat" title="Forks">
+        <i class="fa-solid fa-code-fork"></i>
+        <span data-repo-field="forks">0</span>
+      </span>
+    </div>
+    <span class="gh-repo-updated" data-repo-field="updated"></span>
+  </div>
+</a>

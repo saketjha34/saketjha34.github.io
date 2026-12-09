@@ -1,42 +1,90 @@
-<div class="repo p-2 text-center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <span class="d-none d-sm-none d-md-block">
-      <img
-        class="only-light"
-        alt="{{ include.username }}"
-        src="{{ site.external_services.github_profile_trophy_url }}/?username={{ include.username }}&theme={{ site.repo_trophies.theme_light }}&locale={{ site.lang }}&margin-w=15&margin-h=15&no-bg=true&rank=-C&column=6"
-      >
-      <img
-        class="only-dark"
-        alt="{{ include.username }}"
-        src="{{ site.external_services.github_profile_trophy_url }}/?username={{ include.username }}&theme={{ site.repo_trophies.theme_dark }}&locale={{ site.lang }}&margin-w=15&margin-h=15&no-bg=true&rank=-C&column=6"
-      >
-    </span>
+<div class="gh-trophies-grid" data-gh-trophies="{{ include.username }}">
+  <div class="gh-trophy-card" data-trophy="repos">
+    <div class="gh-trophy-rank rank-a">A</div>
+    <div class="gh-trophy-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+        <path d="M4 22h16"></path>
+        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+      </svg>
+    </div>
+    <div class="gh-trophy-title">Repositories</div>
+    <div class="gh-trophy-subtitle" data-trophy-val>-- Repos</div>
+    <div class="gh-trophy-bar"><div class="gh-trophy-bar-fill" style="width: 65%"></div></div>
+  </div>
 
-    <span class="d-none d-sm-block d-md-none">
-      <img
-        class="only-light"
-        alt="{{ include.username }}"
-        src="{{ site.external_services.github_profile_trophy_url }}/?username={{ include.username }}&theme={{ site.repo_trophies.theme_light }}&locale={{ site.lang }}&margin-w=15&margin-h=15&no-bg=true&rank=-C&column=4"
-      >
-      <img
-        class="only-dark"
-        alt="{{ include.username }}"
-        src="{{ site.external_services.github_profile_trophy_url }}/?username={{ include.username }}&theme={{ site.repo_trophies.theme_dark }}&locale={{ site.lang }}&margin-w=15&margin-h=15&no-bg=true&rank=-C&column=4"
-      >
-    </span>
+  <div class="gh-trophy-card" data-trophy="stars">
+    <div class="gh-trophy-rank rank-a">A</div>
+    <div class="gh-trophy-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+    </div>
+    <div class="gh-trophy-title">Stargazer</div>
+    <div class="gh-trophy-subtitle" data-trophy-val>-- Stars</div>
+    <div class="gh-trophy-bar"><div class="gh-trophy-bar-fill" style="width: 60%"></div></div>
+  </div>
 
-    <span class="d-block d-sm-none">
-      <img
-        class="only-light"
-        alt="{{ include.username }}"
-        src="{{ site.external_services.github_profile_trophy_url }}/?username={{ include.username }}&theme={{ site.repo_trophies.theme_light }}&locale={{ site.lang }}&margin-w=15&margin-h=15&no-bg=true&rank=-C&column=3"
-      >
-      <img
-        class="only-dark"
-        alt="{{ include.username }}"
-        src="{{ site.external_services.github_profile_trophy_url }}/?username={{ include.username }}&theme={{ site.repo_trophies.theme_dark }}&locale={{ site.lang }}&margin-w=15&margin-h=15&no-bg=true&rank=-C&column=3"
-      >
-    </span>
-  </a>
+  <div class="gh-trophy-card" data-trophy="followers">
+    <div class="gh-trophy-rank rank-b">B</div>
+    <div class="gh-trophy-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+    </div>
+    <div class="gh-trophy-title">Followers</div>
+    <div class="gh-trophy-subtitle" data-trophy-val>-- Followers</div>
+    <div class="gh-trophy-bar"><div class="gh-trophy-bar-fill" style="width: 50%"></div></div>
+  </div>
+
+  <div class="gh-trophy-card" data-trophy="languages">
+    <div class="gh-trophy-rank rank-aa">AA</div>
+    <div class="gh-trophy-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+    </div>
+    <div class="gh-trophy-title">Polyglot</div>
+    <div class="gh-trophy-subtitle" data-trophy-val>-- Languages</div>
+    <div class="gh-trophy-bar"><div class="gh-trophy-bar-fill" style="width: 75%"></div></div>
+  </div>
+
+  <div class="gh-trophy-card" data-trophy="experience">
+    <div class="gh-trophy-rank rank-aa">AA</div>
+    <div class="gh-trophy-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="6"></circle>
+        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+      </svg>
+    </div>
+    <div class="gh-trophy-title">Experience</div>
+    <div class="gh-trophy-subtitle" data-trophy-val>-- Years</div>
+    <div class="gh-trophy-bar"><div class="gh-trophy-bar-fill" style="width: 70%"></div></div>
+  </div>
+
+  <div class="gh-trophy-card" data-trophy="topics">
+    <div class="gh-trophy-rank rank-s">S</div>
+    <div class="gh-trophy-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v4"></path>
+        <path d="m16.2 7.8 2.9-2.9"></path>
+        <path d="M18 12h4"></path>
+        <path d="m16.2 16.2 2.9 2.9"></path>
+        <path d="M12 18v4"></path>
+        <path d="m4.9 19.1 2.9-2.9"></path>
+        <path d="M2 12h4"></path>
+        <path d="m4.9 4.9 2.9 2.9"></path>
+      </svg>
+    </div>
+    <div class="gh-trophy-title">Innovator</div>
+    <div class="gh-trophy-subtitle" data-trophy-val>-- Topics</div>
+    <div class="gh-trophy-bar"><div class="gh-trophy-bar-fill" style="width: 85%"></div></div>
+  </div>
 </div>

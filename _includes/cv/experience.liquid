@@ -84,6 +84,22 @@
               {% endfor %}
             </ul>
           {% endif %}
+
+          {% if entry.url %}
+            <div class="ml-1 ml-md-4 mt-2">
+              <a
+                {% if entry.url contains '://' %}
+                  href="{{ entry.url }}" target="_blank" rel="noopener noreferrer"
+                {% else %}
+                  href="{{ entry.url | relative_url }}"
+                {% endif %}
+                class="cv-read-more-link"
+              >
+                <span>Read more</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          {% endif %}
         </div>
       </div>
     </li>

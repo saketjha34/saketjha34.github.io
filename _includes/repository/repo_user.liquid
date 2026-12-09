@@ -1,34 +1,57 @@
-{% assign lang = site.lang | split: '-' | first %}
-
-{% case lang %}
-  {% when 'pt' %}
-    {% assign lang = site.lang %}
-
-  {% when 'zh' %}
-    {% assign lang_last = site.lang | split: '-' | last %}
-    {% case lang_last %}
-      {% when 'cn', 'sg', 'my', 'hans' %}
-        {% assign lang = 'cn' %}
-      {% when 'tw', 'hk', 'mo', 'hant' %}
-        {% assign lang = 'zh-tw' %}
-    {% endcase %}
-
-    {% comment %} Add a new language using when... if needed {% endcomment %}
-    {% comment %} If you still encounter language-display issues, check the available locale codes in github-readme-stats (different from ISO-639 standard used in your website) {% endcomment %}
-    {% comment %} https://github.com/anuraghazra/github-readme-stats?tab=readme-ov-file#available-locales {% endcomment %}
-{% endcase %}
-
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.username }}">
-    <img
-      class="only-light w-100"
-      alt="{{ include.username }}"
-      src="{{ site.external_services.github_readme_stats_url }}/api/?username={{ include.username }}&theme={{ site.repo_theme_light }}&locale={{ lang }}&show_icons=true"
+<div class="gh-profile-card" data-gh-user="{{ include.username }}">
+  <div class="gh-profile-header">
+    <a href="https://github.com/{{ include.username }}" target="_blank" rel="noopener noreferrer" class="gh-avatar-link">
+      <img
+        class="gh-avatar"
+        src="https://github.com/{{ include.username }}.png?size=160"
+        alt="{{ include.username }}"
+        loading="lazy"
+      >
+    </a>
+    <div class="gh-profile-identity">
+      <div class="gh-profile-title-row">
+        <a href="https://github.com/{{ include.username }}" target="_blank" rel="noopener noreferrer" class="gh-profile-name" data-gh-field="name">
+          {{ include.username }}
+        </a>
+        <span class="gh-profile-handle">@{{ include.username }}</span>
+      </div>
+      <p class="gh-profile-bio" data-gh-field="bio">
+        Loading GitHub profile...
+      </p>
+      <div class="gh-profile-meta">
+        <span class="gh-meta-item" data-gh-field="joined">
+          <i class="fa-regular fa-calendar"></i>
+          <span>GitHub Member</span>
+        </span>
+      </div>
+    </div>
+    <a
+      href="https://github.com/{{ include.username }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="gh-follow-btn"
     >
-    <img
-      class="only-dark w-100"
-      alt="{{ include.username }}"
-      src="{{ site.external_services.github_readme_stats_url }}/api/?username={{ include.username }}&theme={{ site.repo_theme_dark }}&locale={{ lang }}&show_icons=true"
-    >
-  </a>
+      <i class="fa-brands fa-github"></i>
+      <span>View Profile</span>
+    </a>
+  </div>
+
+  <div class="gh-profile-stats">
+    <div class="gh-stat-box">
+      <span class="gh-stat-value" data-gh-field="public_repos">--</span>
+      <span class="gh-stat-label">Repositories</span>
+    </div>
+    <div class="gh-stat-box">
+      <span class="gh-stat-value" data-gh-field="total_stars">--</span>
+      <span class="gh-stat-label">Total Stars</span>
+    </div>
+    <div class="gh-stat-box">
+      <span class="gh-stat-value" data-gh-field="followers">--</span>
+      <span class="gh-stat-label">Followers</span>
+    </div>
+    <div class="gh-stat-box">
+      <span class="gh-stat-value" data-gh-field="following">--</span>
+      <span class="gh-stat-label">Following</span>
+    </div>
+  </div>
 </div>

@@ -1,0 +1,439 @@
+/*******************************************************************************
+ * GitHub Repositories, Profile & Trophies UI
+ ******************************************************************************/
+
+.github-users-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.gh-profile-card {
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.75rem;
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.gh-profile-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.gh-avatar-link {
+  flex-shrink: 0;
+}
+
+.gh-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--global-theme-color);
+  object-fit: cover;
+  background-color: var(--global-code-bg-color);
+}
+
+.gh-profile-identity {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.gh-profile-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.gh-profile-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--global-text-color);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.gh-profile-handle {
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  font-family: monospace;
+}
+
+.gh-profile-bio {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--global-text-color);
+}
+
+.gh-profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+
+  .gh-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+}
+
+.gh-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--global-theme-color);
+  color: var(--global-theme-color);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background-color: var(--global-theme-color);
+    color: var(--global-hover-text-color);
+    text-decoration: none;
+  }
+}
+
+.gh-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gh-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.65rem 0.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--global-code-bg-color);
+  text-align: center;
+}
+
+.gh-stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--global-text-color);
+  line-height: 1.2;
+}
+
+.gh-stat-label {
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+  margin-top: 0.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Trophies */
+
+.github-trophies-wrapper {
+  margin-bottom: 2.25rem;
+}
+
+.gh-trophies-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+
+  @media (max-width: 992px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gh-trophy-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0.75rem 0.85rem;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.75rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--global-theme-color);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.gh-trophy-rank {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+
+  &.rank-sss,
+  &.rank-ss,
+  &.rank-s {
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+
+  &.rank-aaa,
+  &.rank-aa {
+    background-color: rgba(168, 85, 247, 0.16);
+    color: #a855f7;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+
+  &.rank-a {
+    background-color: rgba(38, 152, 186, 0.16);
+    color: var(--global-theme-color);
+    border: 1px solid rgba(38, 152, 186, 0.4);
+  }
+
+  &.rank-b,
+  &.rank-c {
+    background-color: rgba(130, 130, 130, 0.15);
+    color: var(--global-text-color-light);
+    border: 1px solid var(--global-divider-color);
+  }
+}
+
+.gh-trophy-icon {
+  width: 36px;
+  height: 36px;
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+  color: #f59e0b;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.gh-trophy-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--global-text-color);
+  line-height: 1.2;
+}
+
+.gh-trophy-subtitle {
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+  margin: 0.25rem 0 0.55rem;
+}
+
+.gh-trophy-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--global-code-bg-color);
+  overflow: hidden;
+}
+
+.gh-trophy-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--global-theme-color), #f59e0b);
+  transition: width 0.5s ease;
+}
+
+/* Repositories Grid */
+
+.github-repos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 0.75rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gh-repo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.75rem;
+  text-decoration: none !important;
+  color: var(--global-text-color);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--global-theme-color);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    text-decoration: none !important;
+
+    .gh-repo-name {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+.gh-repo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.gh-repo-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.gh-repo-icon {
+  flex-shrink: 0;
+  color: var(--global-text-color-light);
+}
+
+.gh-repo-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--global-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.gh-repo-visibility {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+}
+
+.gh-repo-desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.48;
+  color: var(--global-text-color-light);
+  display: -webkit-box;
+  -webkit-line-clamp: var(--repo-desc-lines, 3);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gh-repo-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.gh-topic-badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--global-code-bg-color);
+  color: var(--global-theme-color);
+  border: 1px solid var(--global-divider-color);
+}
+
+.gh-repo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+}
+
+.gh-repo-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.gh-repo-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--global-text-color);
+  font-weight: 500;
+}
+
+.gh-lang-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.gh-repo-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.gh-repo-updated {
+  font-size: 0.74rem;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+}

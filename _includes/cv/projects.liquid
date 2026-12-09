@@ -2,19 +2,33 @@
   Unified projects entry renderer for both formats
 {% endcomment %}
 
-<ul class="card-text font-weight-light list-group list-group-flush">
+<ul class="card-text font-weight-light list-group list-group-flush cv-projects-list">
   {% for entry in entries %}
-    <li class="list-group-item">
-      {% if entry.url %}
-        <h6 class="title font-weight-bold">
-          <a href="{{ entry.url }}" target="_blank">{{ entry.name }}</a>
-        </h6>
-      {% else %}
-        <h6 class="title font-weight-bold">{{ entry.name }}</h6>
-      {% endif %}
+    <li class="list-group-item cv-project-item" {% if entry.url contains 'github.com/' %}data-cv-github-url="{{ entry.url }}"{% endif %}>
+      <div class="cv-project-header">
+        {% if entry.url %}
+          <h6 class="title font-weight-bold mb-0">
+            <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">
+              {{ entry.name }}
+              <i class="fa-solid fa-arrow-up-right-from-square cv-ext-icon"></i>
+            </a>
+          </h6>
+        {% else %}
+          <h6 class="title font-weight-bold mb-0">{{ entry.name }}</h6>
+        {% endif %}
+
+        <div class="cv-project-badges">
+          <span class="cv-project-gh-meta" data-cv-gh-meta style="display: none;"></span>
+          {% if entry.start_date %}
+            {% assign start_d = entry.start_date | slice: 0, 7 %}
+            {% assign end_d = entry.end_date | default: 'Present' | slice: 0, 7 %}
+            <span class="cv-date-badge">{{ start_d }} – {{ end_d }}</span>
+          {% endif %}
+        </div>
+      </div>
 
       {% if entry.summary %}
-        <p>{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+        <p class="cv-project-summary">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
       {% endif %}
 
       {% if entry.highlights %}

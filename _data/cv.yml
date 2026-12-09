@@ -27,19 +27,19 @@ cv:
       - institution: National Institute of Technology Karnataka, Surathkal
         location: Karnataka, India
         # url: https://www.nitk.ac.in/
-        area: Civil Engineering, Minor in Information Technology
-        studyType: B.Tech
+        studyType: Bachelor of Technology in Civil Engineering
+        area: Minor in Information Technology
         start_date: 2023
         end_date: 2027
-        score: "9.67 CGPA"
+        score: "Major CGPA: 8.67 | Minor CGPA: 9.6"
         # highlights:
         #   - Description 1.
         #   - Description 2.
 
       - institution: Kirti M Doongursee College of Arts, Science and Commerce
         location: Dadar, Mumbai
-        area: 12th Science
-        studyType: Junior College
+        studyType: Class 12 (Junior College)
+        area: PCM with Information Technology
         start_date: 2021
         end_date: 2023
         # highlights:
@@ -50,13 +50,14 @@ cv:
       - company: Kalppo
         position: AI Engineer Intern
         location: Remote-Hybrid
+        url: /experience/kalppo/
         start_date: May 2025
         end_date: July 2025
         # summary: Teaching at Palmer Physical Laboratory (now 302 Frist Campus Center). While not a professor at Princeton, I associated with the physics professors and continued to give lectures on campus.
         highlights:
-          - Developed a scalable pipeline using Google Cloud Vision, structured content generation, and fuzzy sequence matching to automate student workbook evaluation, reducing manual assessment time by 80%.
-          - Containerized a FastAPI-based REST service for input-driven STEM question and SMILES code generation, featuring a LaTeX-to-image rendering pipeline and Supabase integration for media storage.
-          - Collaborated on building an AI-driven Microservice for automated question extraction from PDFs using Mistral OCR, LangChain, and Gemini for structured parsing, with PostgreSQL for metadata storage.
+          - Containerized a FastAPI-based REST service for input-driven STEM question and SMILES code generation, featuring a LaTeX-to-image rendering pipeline with Supabase integration for media storage.
+          - Built an AI workbook evaluation app to automate student grading, leveraging Google Cloud Vision OCR, Gemini-based marking-scheme generation and answer evaluation, and LCS/SequenceMatcher fuzzy matching to map feedback to word level bounding boxes for visual annotations.
+          - Collaborated on building an AI-powered microservice to automate question extraction from educational PDFs and images, leveraging Mistral OCR, LangChain-based semantic chunking, concurrent Gemini extraction, Pydantic validation, and PostgreSQL for structured storage.
 
     # Volunteer:
     #   - company: People's Climate March
@@ -69,14 +70,14 @@ cv:
     #       - "Awarded 'Climate Hero' award by Greenpeace for my efforts organizing the march."
     #       - "Men of the year 2014 by Time magazine"
 
-    Awards:
-      - title: Winner, Kaggle x Skill Assessment Machine Learning Competition– Rank 1/1846
-        # authors:
-        #   - "Royal Swedish Academy of Sciences"
-        date: June-2024
+    Achievements:
+      - title: Amazon ML Challenge 2026 – Rank ~1800/32000 (Top 6%)
+        date: "Sep 2026"
+        awarder: Amazon
+
+      - title: Winner, Kaggle x Skill Assessment Machine Learning Competition – Rank 1/1846
+        date: "June 2024"
         awarder: Kaggle
-        # url: https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/
-        # summary: The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'
 
       # - title: Max Planck Medal
       #   authors:
@@ -111,45 +112,102 @@ cv:
     #     summary: The publication of the theory of general relativity made him internationally famous. He was professor of physics at the universities of Zurich (1909–1911) and Prague (1911–1912), before he returned to ETH Zurich (1912–1914).
 
     Skills:
+      - name: GenAI, Agents & LLMs
+        icon: fa-solid fa-robot
+        keywords:
+          - LangGraph
+          - LangChain
+          - Multi-Agent Systems
+          - RAG Systems
+          - pgvector
+          - DSPy
+          - Google Gemini
+          - Mistral OCR
+          - Sentence Transformers
+          - FAISS
+          - ChromaDB
+          - DeepEval
+          - Prompt Engineering
+
+      - name: AI & Machine Learning
+        icon: fa-solid fa-brain
+        keywords:
+          - PyTorch
+          - TensorFlow
+          - Scikit-learn
+          - XGBoost
+          - Hugging Face Transformers
+          - YOLOv8
+          - ByteTrack
+          - OpenCV
+          - SpaCy
+
       - name: Programming Languages
         icon: fa-solid fa-code
-        keywords: "Python, C++, C, SQL, Bash"
+        keywords:
+          - Python
+          - C++
+          - C
+          - TypeScript
+          - JavaScript
+          - SQL
+          - Bash
 
-      - name: Backend & API Development
+      - name: Backend, APIs & Frontend
         icon: fa-solid fa-server
-        keywords: "FastAPI, REST APIs, Async Programming, Pydantic, SQLAlchemy, Alembic"
-
-      - name: AI / Machine Learning
-        icon: fa-solid fa-brain
-        keywords: "PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, OpenCV, SpaCy, DeepEval"
-
-      - name: LLM & AI Engineering
-        icon: fa-solid fa-robot
-        keywords: "LangChain, DSPy, Prompt Engineering, RAG Systems, Embeddings, Vector Search"
+        keywords:
+          - FastAPI
+          - REST APIs
+          - Async Programming
+          - Pydantic
+          - SQLAlchemy
+          - Alembic
+          - JWT & OAuth2
+          - React
 
       - name: Databases & Vector Stores
         icon: fa-solid fa-database
-        keywords: "PostgreSQL, MySQL, Redis, MinIO, ChromaDB, Vector Databases"
+        keywords:
+          - PostgreSQL
+          - pgvector
+          - Supabase
+          - MySQL
+          - Redis
+          - MinIO (S3)
+          - ChromaDB
 
       - name: Cloud & DevOps
         icon: fa-solid fa-cloud
-        keywords: "Docker, Kubernetes, Google Cloud Platform (GCP), CI/CD, MLflow"
+        keywords:
+          - Docker
+          - Kubernetes
+          - Google Cloud Platform (GCP)
+          - Google Cloud Vision
+          - CI/CD
+          - MLflow
 
-      - name: Developer Tools
-        icon: fa-solid fa-tools
-        keywords: "Git, Linux, Bash, Jupyter Notebook, VS Code"
-
-      - name: Data Science & Analytics
-        icon: fa-solid fa-chart-line
-        keywords: "Pandas, NumPy, Data Processing, Feature Engineering, Model Evaluation"
-
-      - name: Systems & Performance Engineering
+      - name: Systems & Performance
         icon: fa-solid fa-microchip
-        keywords: "Parallel Computing, Multithreading, Graph Algorithms, High Performance Computing"
+        keywords:
+          - OpenMP
+          - pybind11
+          - CMake
+          - Parallel Computing
+          - Multithreading
+          - Graph Algorithms
+          - High Performance Computing
 
-      - name: Computer Vision
-        icon: fa-solid fa-eye
-        keywords: "OpenCV, Image Processing, Object Detection, Video Analysis"
+      - name: Data Science & Tooling
+        icon: fa-solid fa-chart-line
+        keywords:
+          - Pandas
+          - NumPy
+          - Feature Engineering
+          - Model Evaluation
+          - Streamlit
+          - Git
+          - Linux
+          - Jupyter Notebook
 
     Languages:
       - name: Hindi
@@ -190,6 +248,25 @@ cv:
         icon: fa-solid fa-tag
 
     Projects:
+      - name: ResearchTube
+        url: https://github.com/saketjha34/ResearchTube
+        summary: Automated Multi-Agent YouTube Research Platform that transforms raw YouTube video streams into structured, publication-grade research reports.
+        highlights:
+          - Built an asynchronous YouTube research state-machine utilizing LangGraph to coordinate a 3-agent system (YouTube Researcher, pgvector RAG-Evaluator, and Markdown Synthesizer) across a 7-node execution DAG.
+          - Designed an agent harness with persistent memory history and RAG support that fetches video transcripts, computes dense embeddings, and stores text chunks in pgVector mapped to relational SQL models.
+          - Integrated pgvector database similarity search, JWT/IP-keyed API rate limiting, GZip response compression to optimize payloads by 70%, and structured JSON logging to monitor research runs and errors in the GCP Console.
+        start_date: 2026-09-01
+        end_date: 2026-12-01
+
+      - name: Paragon
+        url: https://paragon.readthedocs.io/en/latest/
+        summary: Developed Paragon, a high-performance parallel graph processing library featuring a C++ computational core with Python bindings, published as a Python package while maintaining performance critical logic in C++.
+        highlights:
+          - Built using C++, Python, CMake, OpenMP, and pybind11, implementing parallel graph algorithms including PageRank, SSSP, and Triangle Counting with optimized data structures and thread level parallelism.
+          - Benchmarked against sequential implementations, achieving up to 80× speedup in SSSP, 3.4× in Triangle Counting, and 2.5× in PageRank on multicore CPUs.
+        start_date: 2026-01-10
+        end_date: 2026-07-01
+
       - name: FileForge
         url: https://github.com/saketjha34/FileForge
         summary: A distributed file storage system enabling secure file and folder management with scalable backend architecture.
@@ -201,15 +278,6 @@ cv:
           - Designed modular FastAPI routes and containerized deployment using Docker.
         start_date: 2025-01-01
         end_date: 2025-03-01
-
-      - name: Paragon
-        url: https://paragon.readthedocs.io/en/latest/
-        summary: Developed PARAGON, a high-performance parallel graph processing library featuring a C++ computational core with Python bindings, published as a Python package while maintaining performance critical logic in C++.
-        highlights:
-          - Built using C++, Python, CMake, OpenMP, and pybind11, implementing parallel graph algorithms including PageRank, SSSP, and Triangle Counting with optimized data structures and thread level parallelism.
-          - Benchmarked against sequential implementations, achieving up to 80× speedup in SSSP, 3.4× in Triangle Counting, and 2.5× in PageRank on multicore CPUs.
-        start_date: 2026-01-10
-        end_date: 2026-07-01
 
       - name: ATLAS – Adaptive Traffic Light Allocation System
         url: https://github.com/saketjha34/ATLAS
@@ -223,20 +291,10 @@ cv:
         start_date: 2024-08-01
         end_date: 2024-12-01
 
-      - name: FilmFusion
-        url: https://filmfusionai.streamlit.app/
-        summary: A hybrid movie recommendation system combining semantic embeddings with content-based filtering.
-        highlights:
-          - Implemented hybrid recommendation using Sentence Transformers and semantic similarity.
-          - Used FAISS vector indexing for efficient embedding search and retrieval.
-          - Enabled dynamic filtering by genre, language, popularity, runtime, and release year.
-          - Built an interactive web interface using Streamlit.
-        start_date: 2024-05-01
-        end_date: 2024-07-01
-
     Extracurricular Activities:
       - bullet: |
           **[Web Club NITK](https://webclub.nitk.ac.in) — Member**  
+          • Served as a Judge for SIH 2026, evaluating 20+ team presentations at NITK across 10+ problem statements spanning development, agentic AI, governance, and related technology themes to shortlist finalists.  
           • Organized Silicon Maze, Web Club’s flagship event, successfully coordinating 500+ online participants.  
           • Conducted session on Mamba SSM , highlighting its architecture and advantages for efficient sequence modeling.
 

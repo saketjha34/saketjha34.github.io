@@ -1,0 +1,6 @@
+{
+  "rubyLsp.enabled": false,
+  "rubyLsp.rubyVersionManager": {
+    "identifier": "none"
+  }
+}

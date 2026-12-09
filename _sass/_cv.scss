@@ -218,3 +218,422 @@ ul.timeline li::before {
      color: var(--global-text-color);
 }
 */
+
+/*****************************
+ * Modern CV Hero, Toolbar, Skills & Print Styles
+ *****************************/
+
+.cv-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cv-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--global-divider-color);
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+    text-decoration: none !important;
+  }
+
+  &.cv-tool-btn-primary {
+    background-color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    color: var(--global-hover-text-color);
+
+    &:hover {
+      opacity: 0.92;
+      color: var(--global-hover-text-color);
+    }
+  }
+}
+
+.cv-hero-card {
+  border-radius: 0.75rem;
+  border: 1px solid var(--global-divider-color);
+}
+
+.cv-hero-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cv-hero-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.cv-hero-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--global-theme-color);
+}
+
+.cv-hero-info {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.cv-hero-name {
+  margin: 0 0 0.2rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--global-text-color);
+}
+
+.cv-hero-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 0.75rem;
+
+  i {
+    color: var(--global-theme-color);
+  }
+}
+
+.cv-hero-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.cv-contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--global-code-bg-color);
+  border: 1px solid var(--global-divider-color);
+  font-size: 0.82rem;
+  color: var(--global-text-color);
+  text-decoration: none !important;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--global-text-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  i {
+    color: var(--global-theme-color);
+  }
+}
+
+.cv-copy-btn {
+  border: none;
+  background: transparent;
+  padding: 0 0.2rem;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: color 0.15s ease;
+
+  &:hover,
+  &.copied {
+    color: var(--global-theme-color);
+  }
+}
+
+.cv-social-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cv-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--global-theme-color);
+  color: var(--global-theme-color) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background-color: var(--global-theme-color);
+    color: var(--global-hover-text-color) !important;
+  }
+}
+
+/* Highlights Strip */
+
+.cv-highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cv-highlight-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.75rem 0.6rem;
+  border-radius: 0.65rem;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+}
+
+.cv-highlight-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--global-theme-color);
+}
+
+.cv-highlight-lbl {
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+  margin-top: 0.15rem;
+}
+
+/* Collapsible Section Cards */
+
+.cv-section-card {
+  border-radius: 0.75rem;
+  border: 1px solid var(--global-divider-color);
+}
+
+.cv-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+}
+
+.cv-section-icon {
+  color: var(--global-theme-color);
+  font-size: 1rem;
+}
+
+.cv-section-toggle {
+  border: 1px solid var(--global-divider-color);
+  background: transparent;
+  color: var(--global-text-color-light);
+  border-radius: 0.4rem;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+}
+
+.cv-section-card.is-collapsed {
+  .cv-section-body {
+    display: none;
+  }
+
+  .cv-section-toggle i {
+    transform: rotate(180deg);
+  }
+}
+
+/* Skills Pill Grid */
+
+.cv-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cv-skill-group {
+  padding: 1rem 1.15rem;
+  border-radius: 0.7rem;
+  background-color: var(--global-code-bg-color);
+  border: 1px solid var(--global-divider-color);
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+  }
+}
+
+.cv-skill-group-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.cv-skill-icon {
+  color: var(--global-theme-color);
+  font-size: 1.08rem;
+}
+
+.cv-skill-group-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--global-text-color);
+}
+
+.cv-skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cv-skill-pill {
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color);
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+}
+
+/* CV Projects Enhancements */
+
+.cv-project-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.cv-ext-icon {
+  font-size: 0.72rem;
+  margin-left: 0.25rem;
+  opacity: 0.7;
+}
+
+.cv-project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cv-date-badge,
+.cv-project-gh-meta {
+  font-size: 0.74rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--global-code-bg-color);
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+}
+
+.cv-project-summary {
+  margin-bottom: 0.45rem;
+}
+
+.cv-read-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--global-theme-color) !important;
+  text-decoration: none !important;
+  transition: gap 0.15s ease;
+
+  &:hover {
+    gap: 0.6rem;
+    text-decoration: underline !important;
+  }
+}
+
+/* Print Styles */
+
+@media print {
+  header,
+  nav,
+  footer,
+  #toc-sidebar,
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-section-card.is-collapsed .cv-section-body {
+    display: block !important;
+  }
+
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
